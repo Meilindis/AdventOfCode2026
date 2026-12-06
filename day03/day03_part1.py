@@ -2,7 +2,7 @@ import os
 
 cwd = os.getcwd()
 
-with open(os.path.join(cwd, "inputs",'dag3a.txt'), 'r') as f:
+with open(os.path.join(cwd, "inputs",'dag3.txt'), 'r') as f:
     # Read the file and store the values in memory
     treemap = f.read().splitlines()
 
