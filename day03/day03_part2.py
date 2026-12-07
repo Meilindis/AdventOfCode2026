@@ -10,6 +10,14 @@ found_squares = []
 treemap_width = len(treemap[0])
 treemap_length = len(treemap)
 
+# Relation between square corners:
+#
+# #...# (row, column: origin)                 ... (row + vertical, column + horzontal)
+# .....
+# ..... 
+# ..... 
+# #...# (row + horizontal, column - vertical) ... (row  + horizontal + vertical, column + horizontal - vertical)
+
 # Find all squares of which the given square is the top/left corner
 def find_squares_for_position(row, column):
     # Starting at the given tree, traverse the treemap to the right/bottom
