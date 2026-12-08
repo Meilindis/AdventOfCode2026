@@ -50,6 +50,5 @@ for barcode in barcodes:
                             break
                 if instructions_found:
                     break
-
                     
 print(tally)
