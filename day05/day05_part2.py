@@ -2,13 +2,13 @@ import os
 import sys
 
 cwd = os.getcwd()
-sys.setrecursionlimit(10000)
+sys.setrecursionlimit(4000)
 
 class Fancy_Microwave:
     def __init__(self, instructions):
         # Input instructions
         self.instructions = instructions
-        
+
         # Buttons and corresponding function names
         self.buttons = {}
 
@@ -96,5 +96,6 @@ with open(os.path.join(cwd, "inputs",'dag5.txt'), 'r') as f:
 # Create a fancy microwave and execute the puzzle
 chef_mike = Fancy_Microwave(instructions)
 chef_mike.identify_instructions()
-chef_mike.push_buttons(0, 0)
-print(chef_mike.get_final_result())
+chef_mike.push_buttons(0)
+print("Total: " + str(chef_mike.get_final_result()))
+
