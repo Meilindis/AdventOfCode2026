@@ -7,7 +7,7 @@ class Fancy_Microwave:
         # Input instructions
         self.instructions = instructions
         # Instructions and corresponding function names
-        self.functions = {}
+        self.buttons = {}
 
         # Outcomes of pressing 0-3 buttons
         self.outcomes = []
@@ -22,17 +22,17 @@ class Fancy_Microwave:
         for instruction in self.instructions:
             stripped = instruction.strip('[]')
             if stripped.isdigit():
-                self.functions[stripped] = "add"
+                self.buttons[stripped] = "add"
             elif stripped == "oct":
-                self.functions[stripped] = "octa"
+                self.buttons[stripped] = "octa"
             elif stripped == "bksp":
-                self.functions[stripped] = "bksp"
+                self.buttons[stripped] = "bksp"
             elif "*" in stripped:
-                self.functions[stripped] = "mult"
+                self.buttons[stripped] = "mult"
             elif "/" in stripped:
-                self.functions[stripped] = "div"
+                self.buttons[stripped] = "div"
             elif "->" in stripped:
-                self.functions[stripped] = "rep"
+                self.buttons[stripped] = "rep"
             else:
                 break
     
@@ -76,17 +76,17 @@ class Fancy_Microwave:
     # Generate all possible outcomes when pressing zero to three buttons
     def push_three_buttons(self):
         self.add_outcome(0)
-        for function in self.functions:
+        for button in self.buttons:
             self.temp_one = 0
-            self.temp_one = eval("self." + self.functions[function])(self.temp_one, function)
+            self.temp_one = eval("self." + self.buttons[button])(self.temp_one, button)
             self.add_outcome(self.temp_one)
-            for function in self.functions:
+            for button in self.buttons:
                 self.temp_two = self.temp_one
-                self.temp_two = eval("self." + self.functions[function])(self.temp_two, function)
+                self.temp_two = eval("self." + self.buttons[button])(self.temp_two, button)
                 self.add_outcome(self.temp_two)
-                for function in self.functions:
+                for button in self.buttons:
                     self.temp_three = self.temp_two
-                    self.temp_three = eval("self." + self.functions[function])(self.temp_three, function)
+                    self.temp_three = eval("self." + self.buttons[button])(self.temp_three, button)
                     self.add_outcome(self.temp_three)
 
     # Summarise the resulting values
