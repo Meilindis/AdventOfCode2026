@@ -4,12 +4,12 @@ from collections import defaultdict, deque
 
 cwd = os.getcwd()
 
-graph = defaultdict(set)
+graph = defaultdict(list)
 
 def add_edge(origin_node, nodes):
     for destination_node in nodes:
-        graph[origin_node].add(int(destination_node))
-        graph[int(destination_node)].add(origin_node)
+        graph[origin_node].append(int(destination_node))
+        graph[int(destination_node)].append(origin_node)
 
 # Read the file and store the values in memory        
 with open(os.path.join(cwd, "inputs",'dag6.txt'), 'r') as f:
@@ -64,7 +64,6 @@ if len(corners) == 4: # Need to have 4 corners
         matchfound = 0
         for corner in corners:
             print("Checking from corner " + str(corner) + " to node " + str(node) )
-            visited = [corner]
             matchfound += find_minimum_distance(corner, node)
             if matchfound == 0:
                 break # if no match for one corner, the rest isn't necessary
