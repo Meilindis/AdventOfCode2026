@@ -53,9 +53,9 @@ def fill_grid(origin, right, grid, connections_graph):
                 origin = int(grid[row][column + 1])
                 if grid[row][column + 2] == 0:
                     right = connections_graph[origin][0]
+                    grid[row][column + 2] = right
                 else:
                     right = int(grid[row][column + 2])
-                grid[row][column + 2] = right
 
 # Rotate a grid 90 degrees clockwise
 def rotate_grid(mygrid):
@@ -109,24 +109,23 @@ for orientation in range(0, 2): # (as-is, and flipped)
     # Set up first 2 nodes and remove connections so that they aren't used anymore
     origin = corners[0]
     right = connections_graph[corners[0]][orientation] # (choosing the other connection flips the grid)
-    remove_edge(origin, right, connections_graph)
-
+ 
     # Fill the grid based on the first two defined corners
     fill_grid(origin, right, grid, connections_graph)
 
     # Rotate at most 4 times to get all cases
     for timesrotated in range(0, 4):
-        rotate90 = rotate_grid(grid)
+        grid = rotate_grid(grid)
 
         for row in range(0, side_length):
             for column in range(0, side_length):
-                if rotate90[row][column] == 1:
+                if grid[row][column] == 1:
                     coord1 = (row, column)
-                elif rotate90[row][column] == 2:
+                elif grid[row][column] == 2:
                     coord2 = (row, column)
-                elif rotate90[row][column] == 3:
+                elif grid[row][column] == 3:
                     coord3 = (row, column)
-                elif rotate90[row][column] == 2026:
+                elif grid[row][column] == 2026:
                     coord2026 = (row, column)
 
         deltacoord = (targetcoord1[0] - coord1[0], targetcoord1[1] - coord1[1])
@@ -134,4 +133,3 @@ for orientation in range(0, 2): # (as-is, and flipped)
         if add_delta(coord2, deltacoord) == targetcoord2 and add_delta(coord3, deltacoord) == targetcoord3:
             print("The answer is " + str(add_delta(coord2026, deltacoord)))
             break
-    break
